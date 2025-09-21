@@ -2,8 +2,8 @@ import { useEffect, useState, useRef } from 'react';
 import { View, Text, Pressable, TouchableWithoutFeedback, Animated, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import GestureRecognizer, { swipeDirections } from 'react-native-swipe-gestures';
-import FontAwesome from 'react-native-vector-icons/FontAwesome';
-import Feather from 'react-native-vector-icons/Feather';
+
+import Navbar from '../components/Navbar';
 
 
 import React from 'react';
@@ -11,6 +11,7 @@ import { useNavigate, useLocation } from 'react-router-native';
 // import TypeWriter from 'react-native-typewriter';
 
 import { instance } from '../services/instance';
+
 
 export default function Home() {
 	const navigate = useNavigate()
@@ -21,6 +22,8 @@ export default function Home() {
 	const [quotes, setQuotes] = useState([]);
 	const [count, setCount] = useState(0);
 	const lastTap = useRef(null);
+
+
 
 	const fetchQuotes = async () => {
 		let res = await instance.get(`/quotes`);
@@ -73,12 +76,8 @@ export default function Home() {
 		}
 	};
 
-	// if (quotes.length <= 0) {
-	// 	return <Text>Loading...</Text>;
-	// }
-
 	const fadeAnim = useRef(new Animated.Value(0)).current;
-	const slideTop = useRef(new Animated.Value(-50)).current; // start above
+	const slideTop = useRef(new Animated.Value(-50)).current;
 	const slideBottom = useRef(new Animated.Value(50)).current;
 
 	useEffect(() => {
@@ -166,20 +165,19 @@ export default function Home() {
 		}
 	};
 
-	// if (quotes.length <= 0) {
-	// 	return <Text>Loading...</Text>
-	// }
+
+
 
 
 	return (
-		<SafeAreaView className='h-full bg-slate-900'>
+		<SafeAreaView className='h-full bg-background pb-5'>
 			<GestureRecognizer
 				onSwipeLeft={handleSwipeLeft}
 				onSwipeRight={handleSwipeRight}
 				config={config}
 				className="h-full w-screen overflow-hidden">
 				<Pressable onPress={handleDoubleTap} style={{ flex: 1 }}>
-					<View className="h-full w-full flex-col bg-slate-900 overflow-hidden">
+					<View className="h-full w-full flex-col bg-background overflow-hidden">
 
 						<Animated.View
 							style={{
@@ -188,28 +186,7 @@ export default function Home() {
 							}}
 							className="flex flex-row items-center rounded-full p-5 relative"
 						>
-							<View className='flex flex-row mx-auto'>
-								<Pressable
-									onPress={() => navigate('/')}
-									className={`border ${location.pathname === '/' ? 'border-primary' : 'border-white'} py-2 px-5 pl-7 flex flex-row items-center gap-2 rounded-l-full`}
-								>
-									<Feather name="home" color={`${location.pathname === '/' ? '#08ffc8' : '#fff'}`} size={20} />
-									<Text className={`${location.pathname === '/' ? 'text-primary' : 'text-white'} uppercase font-medium`}>Home</Text>
-								</Pressable>
-								<Pressable
-									onPress={() => navigate('/saved')}
-									className={"border border-white py-2 px-5 pr-7 flex flex-row items-center gap-2 rounded-r-full"}
-								>
-									<Text className='text-white uppercase font-medium'>Saved</Text>
-									<FontAwesome name="bookmark-o" size={20} color='#fff' />
-								</Pressable>
-							</View>
-
-							<Pressable
-								className={"absolute right-5"}
-							>
-								<FontAwesome name="bookmark" size={24} color='#08ffc8' />
-							</Pressable>
+							<Navbar quote={quotes[count]} />
 						</Animated.View>
 
 
@@ -231,7 +208,7 @@ export default function Home() {
 										opacity: fadeAnim,
 									}}
 								>
-									<Text className='text-white font-monoMed'>{count} <Text className='text-[#08ffc8]'>/</Text> {quotes?.length}</Text>
+									<Text className='text-white font-monoMed'>{count + 1} <Text className='text-[#08ffc8]'>/</Text> {quotes?.length}</Text>
 								</Animated.View>
 
 								<Text className="ml-auto text-white font-monoMed font-medium text-lg">
@@ -252,7 +229,7 @@ export default function Home() {
 
 							<Pressable
 								onPress={() => getRandom()}
-								className={"border border-[#08ffc8] p-[22px]"}
+								className={"border border-[#08ffc8] py-6 rounded-full"}
 							>
 								<Text className='text-white mx-auto text-lg'>Randomize</Text>
 							</Pressable>

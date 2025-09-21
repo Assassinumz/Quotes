@@ -16,7 +16,8 @@ module.exports = {
         loraMed: 'Lora-Medium',
       },
       colors: {
-        primary: '#08ffc8'
+        primary: '#08ffc8',
+        background: "#0A0D1A"
       }
     },
   },
